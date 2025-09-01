@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Khoekhoegowab</title>
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5ae;
+            --light: #f8f9fa;
+            --dark: #343a40;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: white;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: var(--primary);
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .content-area {
+            background-color: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            min-height: 500px;
+        }
+        
+        .category-title {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .word-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .english {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--secondary);
+        }
+        
+        .khoekhoe {
+            font-size: 1.4rem;
+            margin: 0.8rem 0;
+            color: var(--dark);
+        }
+        
+        .audio-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        
+        .audio-btn:hover {
+            background-color: #3b9c96;
+        }
+        
+        .word-image {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            margin-top: 0.8rem;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+            background-color: var(--dark);
+            color: white;
+        }
+        
+        @media (max-width: 768px) {
+            .word-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Learn Khoekhoegowab</h1>
+        <p>Discover the language of the Khoekhoe people</p>
+    </header>
+    
+    <div class="container">
+        <div class="categories">
+            <button class="category-btn active" data-category="colours">Colours</button>
+            <button class="category-btn" data-category="numbers">Numbers</button>
+            <button class="category-btn" data-category="shapes">2D Shapes</button>
+            <button class="category-btn" data-category="senses">Senses</button>
+            <button class="category-btn" data-category="body">Body Parts</button>
+            <button class="category-btn" data-category="family">My Family</button>
+            <button class="category-btn" data-category="seasons">Seasons</button>
+        </div>
+        
+        <div class="content-area">
+            <h2 class="category-title" id="current-category">Colours</h2>
+            <div class="word-grid" id="word-container">
+                <!-- Content will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <p>Khoekhoegowab Language Learning Resource &copy; 2023</p>
+    </footer>
+
+    <script>
+        // Data from the Excel sheet
+        const wordData = {
+            colours: [
+                { english: "Red", khoekhoe: "|apa", audio: "red.mp3", image: "https://placehold.co/150x150/FF0000/FFFFFF?text=Red" },
+                { english: "Blue", khoekhoe: "ǂhoa", audio: "blue.mp3", image: "https://placehold.co/150x150/0000FF/FFFFFF?text=Blue" },
+                { english: "Yellow", khoekhoe: "!huni", audio: "yellow.mp3", image: "https://placehold.co/150x150/FFFF00/000000?text=Yellow" },
+                { english: "Green", khoekhoe: "!am", audio: "green.mp3", image: "https://placehold.co/150x150/00FF00/000000?text=Green" },
+                { english: "Black", khoekhoe: "ǂnu", audio: "black.mp3", image: "https://placehold.co/150x150/000000/FFFFFF?text=Black" },
+                { english: "White", khoekhoe: "!uri", audio: "white.mp3", image: "https://placehold.co/150x150/FFFFFF/000000?text=White" }
+            ],
+            numbers: [
+                { english: "1", khoekhoe: "ǀgui", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=1" },
+                { english: "2", khoekhoe: "ǀgam", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=2" },
+                { english: "3", khoekhoe: "ǃnona", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=3" },
+                { english: "4", khoekhoe: "haka", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=4" },
+                { english: "5", khoekhoe: "koro", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=5" },
+                { english: "6", khoekhoe: "ǃnani", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=6" },
+                { english: "7", khoekhoe: "hȗ", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=7" },
+                { english: "8", khoekhoe: "ǁkhaisa", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=8" },
+                { english: "9", khoekhoe: "khoese", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=9" },
+                { english: "10", khoekhoe: "disi", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=10" }
+            ],
+            shapes: [
+                { english: "Square", khoekhoe: "hakaǁhôabes", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Square" },
+                { english: "Circle", khoekhoe: "ǂgaeǂnamis", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Circle" },
+                { english: "Triangle", khoekhoe: "ǃnonaǁhôabes", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Triangle" },
+                { english: "Rectangle", khoekhoe: "ǂhanuǁhôabes", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Rectangle" }
+            ],
+            senses: [
+                { english: "See", khoekhoe: "mȗ", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=See" },
+                { english: "Smell", khoekhoe: "ǃkhapa", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Smell" },
+                { english: "Touch", khoekhoe: "tsâna", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Touch" },
+                { english: "Taste", khoekhoe: "tsâ", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Taste" },
+                { english: "Hear", khoekhoe: "ǁnâu", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Hear" }
+            ],
+            body: [
+                { english: "Head", khoekhoe: "Danas", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Head" },
+                { english: "Shoulders", khoekhoe: "ǃkhōdi", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Shoulders" },
+                { english: "Knees", khoekhoe: "ǁgoara", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Knees" },
+                { english: "Toes", khoekhoe: "ǂai ǀhunudi", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Toes" },
+                { english: "Eyes", khoekhoe: "mȗdi", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Eyes" },
+                { english: "Ears", khoekhoe: "ǂgaedi", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Ears" },
+                { english: "Mouth", khoekhoe: "amǃnâs", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Mouth" },
+                { english: "Nose", khoekhoe: "ǂguis", audio: "", image: "https://placehold.co/150x150/4a6fa5/FFFFFF?text=Nose" }
+            ],
+            family: [
+                { english: "Mother", khoekhoe: "mams", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Mother" },
+                { english: "Father", khoekhoe: "dadab", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Father" },
+                { english: "Sister", khoekhoe: "ǃgâsas", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Sister" },
+                { english: "Brother", khoekhoe: "ǃgâsab", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Brother" },
+                { english: "Grandmother", khoekhoe: "aumas", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Grandmother" },
+                { english: "Grandfather", khoekhoe: "autap", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Grandfather" },
+                { english: "Uncle", khoekhoe: "omeb", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Uncle" },
+                { english: "Aunt", khoekhoe: "mikis/maros", audio: "", image: "https://placehold.co/150x150/4cb5ae/FFFFFF?text=Aunt" }
+            ],
+            seasons: [
+                { english: "Summer", khoekhoe: "Soreb", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Summer" },
+                { english: "Autumn", khoekhoe: "Haiǂnareb", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Autumn" },
+                { english: "Winter", khoekhoe: "Saob", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Winter" },
+                { english: "Spring", khoekhoe: "!khāǁaeb", audio: "", image: "https://placehold.co/150x150/166088/FFFFFF?text=Spring" }
+            ]
+        };
+
+        // Category titles
+        const categoryTitles = {
+            colours: "Colours",
+            numbers: "Numbers",
+            shapes: "2D Shapes",
+            senses: "Senses",
+            body: "Body Parts",
+            family: "My Family",
+            seasons: "Seasons"
+        };
+
+        // DOM elements
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const currentCategoryElement = document.getElementById('current-category');
+        const wordContainer = document.getElementById('word-container');
+
+        // Function to load words for a category
+        function loadCategory(category) {
+            // Update active button
+            categoryButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.category === category) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Update category title
+            currentCategoryElement.textContent = categoryTitles[category];
+            
+            // Clear container
+            wordContainer.innerHTML = '';
+            
+            // Add words to container
+            wordData[category].forEach(word => {
+                const wordCard = document.createElement('div');
+                wordCard.className = 'word-card';
+                
+                let audioButton = '';
+                if (word.audio) {
+                    audioButton = `<button class="audio-btn" onclick="playAudio('${word.audio}')">▶ Listen</button>`;
+                }
+                
+                let imageElement = '';
+                if (word.image) {
+                    imageElement = `<img src="${word.image}" alt="${word.english}" class="word-image">`;
+                }
+                
+                wordCard.innerHTML = `
+                    <div class="english">${word.english}</div>
+                    <div class="khoekhoe">${word.khoekhoe}</div>
+                    ${audioButton}
+                    ${imageElement}
+                `;
+                
+                wordContainer.appendChild(wordCard);
+            });
+        }
+
+        // Function to play audio
+        function playAudio(audioFile) {
+            // For demonstration purposes - in a real implementation, you would use actual audio files
+            alert("Audio playback would play: " + audioFile + "\n\nIn a real implementation, you would need to add your audio files to your website folder.");
+            
+            // Actual implementation would look like this:
+            // const audio = new Audio(audioFile);
+            // audio.play().catch(e => console.log("Audio play failed:", e));
+        }
+
+        // Add event listeners to category buttons
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                loadCategory(button.dataset.category);
+            });
+        });
+
+        // Load initial category
+        loadCategory('colours');
+    </script>
+</body>
+</html>
